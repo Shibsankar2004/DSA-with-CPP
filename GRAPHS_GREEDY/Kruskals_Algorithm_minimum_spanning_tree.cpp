@@ -52,13 +52,15 @@ class Graph{
     void kruskal(){
         sort(edges.begin(),edges.end());
         int mstCost=0;
-        for(int i=0;i<edges.size();i++){
+        int count=0;
+        for(int i=0;i<edges.size() && count<V-1;i++){
             Edge e=edges[i];
             int parU=find(e.u);
             int parV=find(e.v);
             if(parU!=parV){
                 unionByRank(e.u,e.v);
                 mstCost+=e.wt;
+                count++;
             }
         }
         cout<<"MST Cost: "<<mstCost<<endl;
